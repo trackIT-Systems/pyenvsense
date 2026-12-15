@@ -3,14 +3,16 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Calendar Versioning](https://calver.org/)
-(`YYYY.M.MICRO`). `M` is the calendar month without a leading zero (PEP 440).
-`MICRO` starts at `1` and resets each month.
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
+from 0.1.0 on. Earlier releases used Calendar Versioning (`YYYY.M.MICRO`).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Changed
 
+- Versioning switches from CalVer to Semantic Versioning, starting at 0.1.0, and releases are tagged `vX.Y.Z`. The version is set only in `pyproject.toml`; `pyenvsense.__version__` reads it from the installed package.
 - Under systemd, `envsensed` and `envsense` log through `python3-systemd`'s `JournalHandler` (Debian package `python3-systemd`) instead of an own implementation of the native protocol. The fields are the same, plus `LOGGER`, `THREAD_NAME`, `PROCESS_NAME`, `CODE_ARGS` and, with a traceback, `EXCEPTION_TEXT`; messages over 32 KiB are no longer cut. Without `python3-systemd` (macOS) they log to stderr (tsOS-base#44).
 - `hardware.sensors` may be empty (`[]` or null). `envsensed` then logs `No sensors configured in …, exiting` at INFO and exits with status 0, before opening a CSV file. An empty list was a config error (exit 1), so a unit with `Restart=on-failure` restarted forever.
 

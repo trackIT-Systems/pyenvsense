@@ -101,7 +101,9 @@ The class should accept a `SensorConfig`, implement `read()`, set `extra` to the
 
 ## Versioning
 
-This project uses [Calendar Versioning](https://calver.org/) (`YYYY.M.MICRO`, e.g. `2026.9.1`) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Set the version in [`src/pyenvsense/__init__.py`](src/pyenvsense/__init__.py) and record changes in [`CHANGELOG.md`](CHANGELOG.md) under `[Unreleased]` until the next release.
+This project uses [Semantic Versioning](https://semver.org/) from 0.1.0 on (releases up to 2026.9.2 used Calendar Versioning) and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Record changes in [`CHANGELOG.md`](CHANGELOG.md) under `[Unreleased]` until the next release.
+
+To release, set `version` in [`pyproject.toml`](pyproject.toml) (the only place; the code reads it from the installed package), move the `[Unreleased]` entries to a new `## [X.Y.Z] - YYYY-MM-DD` section, commit, and push a tag `vX.Y.Z`. The release workflow checks that the tag matches `pyproject.toml` and that the changelog has a section for it, then creates the GitHub release with that section as notes.
 
 ## Development
 

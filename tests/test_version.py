@@ -1,13 +1,19 @@
 from pathlib import Path
 import re
+import tomllib
 
 from pyenvsense import __version__
 
 REPO = Path(__file__).resolve().parents[1]
 
 
-def test_version_is_year_month_release() -> None:
-    assert re.fullmatch(r"20\d{2}\.(1[0-2]|[1-9])\.[1-9]\d*", __version__)
+def test_version_is_semver() -> None:
+    assert re.fullmatch(r"\d+\.\d+\.\d+", __version__)
+
+
+def test_installed_version_matches_pyproject() -> None:
+    with (REPO / "pyproject.toml").open("rb") as f:
+        assert __version__ == tomllib.load(f)["project"]["version"]
 
 
 def test_changelog_contains_current_version() -> None:
